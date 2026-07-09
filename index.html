@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>WHITE X | Premium Fintech Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050505;
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            color: #eef5ff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a15;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00ffff66;
+            border-radius: 10px;
+        }
+
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 1rem;
+            background: radial-gradient(circle at 20% 30%, #0a0a15, #000000);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.05), transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: floatBg 8s ease-in-out infinite;
+        }
+
+        .login-container::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(191, 74, 255, 0.04), transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            animation: floatBg 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .login-card {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(12, 12, 20, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 255, 255, 0.05) inset, 0 0 40px rgba(0, 255, 255, 0.05);
+            padding: 2.5rem 2rem 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-card:hover {
+            border-color: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 255, 255, 0.1) inset, 0 0 60px rgba(0, 255, 255, 0.08);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .login-header .neon-logo {
+            font-size: 2.5rem;
+            cursor: pointer;
+            user-select: none;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .login-subtitle {
+            font-size: 0.85rem;
+            color: #8899aa;
+            font-weight: 400;
+            margin-top: 0.2rem;
+        }
+
+        .enter-btn {
+            background: linear-gradient(95deg, #00ccff, #bf4aff);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 1.2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0, 204, 255, 0.25);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 204, 255, 0.4), 0 0 20px #bf4aff40;
+        }
+
+        .card-vault {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin: 1rem 0 1.5rem;
+            perspective: 1000px;
+        }
+
+        .card-vault-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: vaultRotate 12s ease-in-out infinite;
+        }
+
+        @keyframes vaultRotate {
+            0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+            25% { transform: rotateY(5deg) rotateX(-3deg); }
+            50% { transform: rotateY(-5deg) rotateX(3deg); }
+            75% { transform: rotateY(3deg) rotateX(-2deg); }
+        }
+
+        .vault-card {
+            position: absolute;
+            width: 200px;
+            height: 130px;
+            border-radius: 1.2rem;
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .vault-card-1 { transform: translateX(-50%) translateZ(20px) rotateY(-3deg) translateY(-10px); z-index: 3; }
+        .vault-card-2 { transform: translateX(-50%) translateZ(0px) rotateY(0deg) translateY(10px); z-index: 2; }
+
+        .glass-card {
+            background: rgba(12, 12, 20, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #00ccff, #bf4aff);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(0, 204, 255, 0.3);
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 204, 255, 0.5);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(5, 5, 5, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .neon-logo {
+            font-size: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #00ffff;
+        }
+
+        .packages-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #8899aa;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            background: #111122;
+            border: 1px solid #222233;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            border-color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .package-card {
+            background: #0c0c14;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .package-card:hover {
+            border-color: rgba(0, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .card-type-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .limit-expiry-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-card-box {
+            background: #121220;
+            padding: 8px;
+            border-radius: 0.6rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .meta-label { font-size: 0.65rem; color: #8899aa; text-transform: uppercase; }
+        .meta-value { font-size: 0.85rem; font-weight: 600; margin-top: 2px; }
+
+        .price-tag { font-size: 1.5rem; font-weight: 700; color: #00ffff; }
+
+        /* ===== QR GENERATOR STYLING ===== */
+        .qr-wrapper-box {
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 1.5rem;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin: 1.5rem auto 0.8rem;
+        }
+
+        #qrcode canvas, #qrcode img {
+            margin: 0 auto;
+        }
+
+        /* Red Timer Styling */
+        .red-countdown-box {
+            color: #ff3355;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .utr-input-field {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1rem;
+            color: #fff;
+            font-size: 1.3rem;
+            text-align: center;
+            letter-spacing: 4px;
+            font-family: 'Space Grotesk', monospace;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .utr-input-field:focus {
+            border-color: #bf4aff;
+            box-shadow: 0 0 15px rgba(191, 74, 255, 0.2);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loading-overlay.active { display: flex; }
+
+        .spinner {
+            width: 50px; height: 50px;
+            border: 4px solid rgba(0, 255, 255, 0.1);
+            border-top-color: #00ffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p style="margin-top: 1rem; font-weight: 600; letter-spacing: 1px;" id="loadingText">Processing Security Protocols...</p>
+    </div>
+
+    <div id="appContainer"></div>
+
+<script>
+    let currentScreen = 'login'; 
+    let selectedPlan = null;
+    let activeNetwork = 'VISA';
+    let countdownInterval = null;
+    
+    // TARGET PAY UPI ID
+    const NEW_UPI_ID = "selerxmandal@fam";
+
+    const PLANS = {
+        VISA: [
+            { price: 399, limit: 3000, bin: '453201', expiry: '12/2029', holder: 'Alex Mercer' },
+            { price: 599, limit: 6000, bin: '453202', expiry: '05/2030', holder: 'David Miller' },
+            { price: 999, limit: 12000, bin: '453205', expiry: '09/2031', holder: 'Sarah Connor' }
+        ],
+        Mastercard: [
+            { price: 499, limit: 4000, bin: '541231', expiry: '08/2029', holder: 'Bruce Wayne' },
+            { price: 799, limit: 8000, bin: '541235', expiry: '11/2030', holder: 'Emma Watson' }
+        ],
+        RuPay: [
+            { price: 299, limit: 2500, bin: '652101', expiry: '04/2029', holder: 'John Doe' },
+            { price: 499, limit: 5000, bin: '652104', expiry: '07/2030', holder: 'Jane Smith' }
+        ]
+    };
+
+    function showLoading(text, duration, callback) {
+        const overlay = document.getElementById('loadingOverlay');
+        document.getElementById('loadingText').innerText = text;
+        overlay.classList.add('active');
+        setTimeout(() => {
+            overlay.classList.remove('active');
+            if(callback) callback();
+        }, duration);
+    }
+
+    function changeScreen(screen) {
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+        }
+        currentScreen = screen;
+        renderApp();
+    }
+
+    function startTimer(duration, displayId) {
+        let timer = duration, minutes, seconds;
+        countdownInterval = setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            const element = document.getElementById(displayId);
+            if (element) {
+                element.textContent = minutes + ":" + seconds;
+            }
+
+            if (--timer < 0) {
+                clearInterval(countdownInterval);
+                if(element) element.textContent = "EXPIRED";
+            }
+        }, 1000);
+    }
+
+    function selectPlanAndPay(plan) {
+        selectedPlan = plan;
+        showLoading("Generating Secured QR Code...", 1200, () => {
+            changeScreen('payment_qr');
+            setTimeout(() => {
+                const upiUrl = `upi://pay?pa=${NEW_UPI_ID}&am=${selectedPlan.price}&cu=INR&tn=WhiteX_Premium_Platform`;
+                new QRCode(document.getElementById("qrcode"), {
+                    text: upiUrl,
+                    width: 200,
+                    height: 200,
+                    colorDark : "#000000",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+                startTimer(300, 'countdownTimer');
+            }, 100);
+        });
+    }
+
+    function submitUTR() {
+        const utrVal = document.getElementById('utrInputField').value.trim();
+        if(utrVal.length !== 12) {
+            alert("Please enter a valid 12-Digit UTR / Transaction ID.");
+            return;
+        }
+        showLoading("Verifying UTR from Bank Gateway...", 2000, () => {
+            changeScreen('payment_success');
+        });
+    }
+
+    function renderApp() {
+        const container = document.getElementById('appContainer');
+        
+        if (currentScreen === 'login') {
+            container.innerHTML = `
+                <div class="login-container">
+                    <div class="login-card">
+                        <div class="login-header">
+                            <div class="neon-logo">WHITE X</div>
+                            <div class="login-subtitle">Premium Virtual Card Vault</div>
+                        </div>
+                        <div class="card-vault">
+                            <div class="card-vault-inner">
+                                <div class="vault-card vault-card-1"><div class="meta-label">VISA</div><div class="meta-value">•••• 4532</div></div>
+                                <div class="vault-card vault-card-2"><div class="meta-label">MASTERCARD</div><div class="meta-value">•••• 5412</div></div>
+                            </div>
+                        </div>
+                        <button class="enter-btn" onclick="showLoading('Initializing Dashboard...', 1000, () => changeScreen('dashboard'))">
+                            Secure Access Login <i class="fas fa-lock"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        } 
+        
+        else if (currentScreen === 'dashboard') {
+            let cardsHtml = PLANS[activeNetwork].map(plan => `
+                <div class="package-card">
+                    <div class="card-type-display">
+                        <span style="font-weight: 700; color: #fff; font-size: 1.1rem;">${activeNetwork} Premium</span>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #8899aa; margin-bottom: 0.5rem;"><i class="fas fa-user"></i> ${plan.holder}</p>
+                    <div class="limit-expiry-row">
+                        <div class="info-card-box"><div class="meta-label">Limit</div><div class="meta-value">₹${plan.limit}</div></div>
+                        <div class="info-card-box"><div class="meta-label">BIN</div><div class="meta-value">${plan.bin}</div></div>
+                        <div class="info-card-box"><div class="meta-label">Expiry</div><div class="meta-value">${plan.expiry}</div></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem;">
+                        <span class="price-tag">₹${plan.price}</span>
+                        <button class="btn-primary" style="width:auto; padding:0.5rem 1.2rem;" onclick='selectPlanAndPay(${JSON.stringify(plan)})'>Buy Card</button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="navbar">
+                    <div class="neon-logo">WHITE X</div>
+                    <div class="nav-links">
+                        <a onclick="changeScreen('dashboard')">Vault</a>
+                        <span style="color:#ff3366; cursor:pointer;" onclick="changeScreen('login')">Disconnect</span>
+                    </div>
+                </div>
+                <div class="packages-section">
+                    <div class="section-title">Select Virtual Asset Network</div>
+                    <div class="section-subtitle">High limits instantly active corporate lines</div>
+                    <div class="tabs">
+                        <button class="tab-btn ${activeNetwork === 'VISA' ? 'active' : ''}" onclick="activeNetwork='VISA'; renderApp();">VISA</button>
+                        <button class="tab-btn ${activeNetwork === 'Mastercard' ? 'active' : ''}" onclick="activeNetwork='Mastercard'; renderApp();">Mastercard</button>
+                        <button class="tab-btn ${activeNetwork === 'RuPay' ? 'active' : ''}" onclick="activeNetwork='RuPay'; renderApp();">RuPay</button>
+                    </div>
+                    <div class="cards-grid">${cardsHtml}</div>
+                </div>
+            `;
+        } 
+        
+        else if (currentScreen === 'payment_qr') {
+            container.innerHTML = `
+                <div style="max-width:480px; margin: 2rem auto; padding: 1.5rem;" class="glass-card">
+                    <div style="text-align:center;">
+                        <h2 style="font-family:'Space Grotesk'; font-size:1.5rem; margin-bottom:0.2rem;">Gateway Payment</h2>
+                        <p style="color:#8899aa; font-size:0.85rem;">Scan QR code securely to fulfill transaction</p>
+                        
+                        <div class="qr-wrapper-box">
+                            <div id="qrcode"></div>
+                        </div>
+
+                        <div class="red-countdown-box">
+                            <i class="fas fa-clock"></i> Session Expires: <span id="countdownTimer">05:00</span>
+                        </div>
+
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:1rem; border-radius:1rem; margin-bottom:1.5rem; text-align:left;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="color:#8899aa;">Amount Due:</span>
+                                <span style="color:#00ffff; font-weight:700; font-size:1.3rem;">₹${selectedPlan.price}.00</span>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" onclick="changeScreen('utr_page')">
+                            I Have Completed Payment <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        } 
+        
+        else if (currentScreen === 'utr_page') {
+            container.innerHTML = `
+                <div style="max-width:450px; margin: 4rem auto; padding: 2rem;" class="glass-card">
+                    <div style="text-align:center;">
+                        <div style="font-size: 2.5rem; color: #bf4aff; margin-bottom: 1rem;"><i class="fas fa-file-invoice"></i></div>
+                        <h2 style="font-family:'Space Grotesk'; font-size:1.4rem; margin-bottom:0.5rem;">Verify Transaction</h2>
+                        <p style="color:#8899aa; font-size:0.85rem; margin-bottom:2rem;">Enter the 12-Digit Bank UTR reference number from your receipt statement</p>
+                        
+                        <div style="position:relative; margin-bottom:2rem;">
+                            <input type="text" id="utrInputField" class="utr-input-field" placeholder="000000000000" maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            <div style="margin-top:0.5rem; font-size:0.75rem; color:#8899aa; text-align:right;">Enter digits only</div>
+                        </div>
+
+                        <button class="btn-primary" style="background: linear-gradient(95deg, #bf4aff, #00ccff);" onclick="submitUTR()">
+                            Validate Reference UTR <i class="fas fa-shield-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        } 
+        
+        else if (currentScreen === 'payment_success') {
+            container.innerHTML = `
+                <div style="max-width:450
